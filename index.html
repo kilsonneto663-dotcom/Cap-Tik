@@ -1,60 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d0b">
+<title>CAP TIK | Create. Share. Earn.</title>
+<style>
+:root{--bg:#080c0a;--panel:#111915;--panel2:#17221b;--line:#26352b;--green:#19d879;--green2:#0ca85b;--text:#f4faf6;--muted:#91a399;--danger:#ff6475}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;color:inherit}a{color:inherit;text-decoration:none}.app{max-width:1180px;margin:auto;min-height:100vh;display:grid;grid-template-columns:230px minmax(0,650px) 270px;gap:22px;padding:0 18px}.side{position:sticky;top:0;height:100vh;padding:25px 0;display:flex;flex-direction:column;gap:23px}.logo{font-weight:950;font-size:27px;letter-spacing:-1.5px;color:var(--green)}.logo span{color:white}.tag{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:-19px}.nav{display:grid;gap:7px}.nav button{background:transparent;text-align:left;padding:12px 14px;border-radius:13px;color:#b6c5bc;font-weight:650}.nav button.active,.nav button:hover{background:var(--panel2);color:var(--green)}.nav b{display:inline-block;width:27px;font-size:18px}.primary{background:var(--green)!important;color:#06130b!important;font-weight:850!important;border-radius:13px;padding:13px 18px!important}.main{padding:22px 0 90px;min-width:0}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.top h1{font-size:21px;margin:0}.mobile-logo{display:none}.stories{display:flex;gap:13px;overflow:auto;padding:12px 0 20px}.story{min-width:66px;text-align:center;font-size:11px;color:var(--muted)}.ring{width:58px;height:58px;border-radius:50%;padding:3px;background:linear-gradient(135deg,var(--green),#7b4dff);margin:0 auto 6px}.ring img,.avatar{width:100%;height:100%;object-fit:cover;border-radius:50%;background:#26352b}.story.add .ring{display:grid;place-items:center;color:var(--green);font-size:25px;background:var(--panel);border:1px dashed var(--green)}.tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin-bottom:15px}.tabs button{background:none;color:var(--muted);padding:10px 2px;font-weight:700}.tabs button.active{color:var(--green);border-bottom:2px solid var(--green)}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;margin-bottom:16px;overflow:hidden}.post-head{display:flex;align-items:center;gap:10px;padding:14px}.avatar{width:39px;height:39px;display:grid;place-items:center;font-weight:800;color:var(--green);flex:none}.who{font-weight:800}.handle{font-size:12px;color:var(--muted)}.verified{color:var(--green)}.dots{margin-left:auto;background:none;color:var(--muted);font-size:20px}.post-copy{padding:0 14px 13px}.post-media{height:390px;background:radial-gradient(circle at 70% 25%,#235c3b,#10251a 48%,#090d0b);display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;position:relative}.post-media.alt{background:radial-gradient(circle at 30% 30%,#3c2461,#171329 55%,#090d0b)}.media-art{font-size:70px}.media-title{font-size:25px;font-weight:900;max-width:360px}.media-sub{color:#c5d5ca;margin-top:8px}.media-label{position:absolute;bottom:14px;left:14px;background:#0009;padding:5px 9px;border-radius:7px;font-size:11px}.post-actions{display:flex;align-items:center;gap:19px;padding:12px 14px}.action{background:none;color:#c0cec5;font-size:20px;padding:0}.action span{font-size:12px;margin-left:5px}.action.liked{color:#ff5e7a}.save{margin-left:auto}.right{padding:26px 0}.widget{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:17px;margin-bottom:15px}.widget h3{font-size:14px;margin:0 0 12px}.muted{color:var(--muted)}.balance{font-size:27px;font-weight:900;color:var(--green);margin:5px 0}.small{font-size:12px}.trend{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.trend:last-child{border:0}.page{display:none}.page.active{display:block}.hero{padding:22px;border-radius:20px;background:linear-gradient(120deg,#123a25,#101915 70%);border:1px solid #28583b;margin-bottom:16px}.hero h2{margin:0 0 6px;font-size:25px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:var(--panel);border:1px solid var(--line);padding:15px;border-radius:15px}.stat strong{display:block;font-size:22px;color:var(--green)}.stat span{font-size:12px;color:var(--muted)}.form{display:grid;gap:12px;padding:16px}.field{width:100%;padding:13px;background:#0b120e;border:1px solid var(--line);border-radius:11px;color:white;outline:none}.field:focus{border-color:var(--green)}textarea.field{min-height:100px;resize:vertical}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.profile-cover{height:130px;background:linear-gradient(120deg,#124a2b,#17221b);border-radius:18px}.profile-info{padding:0 18px 18px}.profile-avatar{width:76px;height:76px;margin-top:-35px;border:4px solid var(--panel);font-size:25px}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#153b27;color:var(--green);font-size:11px;font-weight:800}.empty{text-align:center;padding:40px 15px;color:var(--muted)}.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:var(--green);color:#06130b;padding:11px 18px;border-radius:12px;font-weight:800;display:none;z-index:9;box-shadow:0 8px 35px #0008}.bottom{display:none}.footnote{font-size:11px;color:var(--muted);line-height:1.5}.bar{height:7px;background:#26352b;border-radius:10px;overflow:hidden;margin:9px 0}.bar i{display:block;height:100%;width:35%;background:var(--green)}
+@media(max-width:900px){.app{grid-template-columns:72px minmax(0,650px);justify-content:center;gap:15px}.side{align-items:center}.logo{font-size:20px}.tag{display:none}.nav button{font-size:0;text-align:center;padding:12px}.nav b{width:auto;font-size:21px}.nav .primary{font-size:0}.right{display:none}}
+@media(max-width:600px){.app{display:block;padding:0 12px}.side{display:none}.main{padding:15px 0 85px}.mobile-logo{display:block;color:var(--green);font-weight:950;font-size:23px}.top h1{display:none}.bottom{display:flex;position:fixed;z-index:8;bottom:0;left:0;right:0;background:#0d1510f5;border-top:1px solid var(--line);justify-content:space-around;padding:10px 3px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(15px)}.bottom button{background:none;color:#aab9af;font-size:20px;display:grid;gap:2px;justify-items:center}.bottom small{font-size:9px}.bottom button.active{color:var(--green)}.post-media{height:360px}.stats{grid-template-columns:repeat(2,1fr)}.hero h2{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="logo">CAP <span>TIK</span></div><div class="tag">CREATE · SHARE · EARN</div>
+  <nav class="nav">
+    <button class="active" data-page="home"><b>⌂</b> Início</button>
+    <button data-page="explore"><b>⌕</b> Explorar</button>
+    <button data-page="create"><b>⊕</b> Criar publicação</button>
+    <button data-page="messages"><b>✉</b> Mensagens</button>
+    <button data-page="wallet"><b>▣</b> Carteira</button>
+    <button data-page="creator"><b>▥</b> Monetização</button>
+    <button data-page="profile"><b>◉</b> Perfil</button>
+  </nav>
+  <button class="primary" data-page="create">＋ Criar</button>
+  <div class="footnote" style="margin-top:auto">CAP TIK · Protótipo 1.0<br>Uma comunidade. Muitas oportunidades.</div>
+</aside>
+<main class="main">
+  <header class="top"><div class="mobile-logo">CAP TIK</div><h1 id="pageTitle">O teu feed</h1><div class="row" style="flex:0;gap:12px"><span id="authStatus" class="small muted">Não ligado</span><button id="authToggle" class="primary" type="button" onclick="go('account')">Entrar</button></div></header>
+  <section id="home" class="page active">
+    <div class="stories">
+      <div class="story add" onclick="go('create')"><div class="ring">＋</div>A tua história</div>
+      <div class="story"><div class="ring"><img src="https://i.pravatar.cc/100?img=12"></div>Amélia</div>
+      <div class="story"><div class="ring"><img src="https://i.pravatar.cc/100?img=13"></div>Joel</div>
+      <div class="story"><div class="ring"><img src="https://i.pravatar.cc/100?img=14"></div>Carla</div>
+      <div class="story"><div class="ring"><img src="https://i.pravatar.cc/100?img=15"></div>Manuel</div>
+      <div class="story"><div class="ring"><img src="https://i.pravatar.cc/100?img=16"></div>Sarah</div>
+    </div>
+    <div class="tabs"><button class="active" onclick="feedTab(this,'Para ti')">Para ti</button><button onclick="feedTab(this,'Seguindo')">Seguindo</button><button onclick="feedTab(this,'Popular')">Popular</button></div>
+    <div id="feed">
+      <article class="card">
+        <div class="post-head"><div class="avatar">AN</div><div><div class="who">Angola Natureza <span class="verified">✓</span></div><div class="handle">@angolanatureza · Luanda</div></div><button class="dots">•••</button></div>
+        <div class="post-copy">Angola tem lugares incríveis à espera de serem descobertos. 🇦🇴🌿 <span class="pill">Viagens</span></div>
+        <div class="post-media"><div><div class="media-art">🌅</div><div class="media-title">DESCUBRA A BELEZA DE ANGOLA</div><div class="media-sub">A tua próxima aventura começa aqui.</div></div><span class="media-label">▶ Vídeo · 0:18</span></div>
+        <div class="post-actions"><button class="action" onclick="like(this)">♡<span>1.2 mil</span></button><button class="action" onclick="toast('Comentários em breve!')">♧<span>84</span></button><button class="action" onclick="toast('Ligação copiada!')">↗<span>Partilhar</span></button><button class="action save" onclick="savePost(this)">♧</button></div>
+      </article>
+      <article class="card">
+        <div class="post-head"><div class="avatar">JM</div><div><div class="who">João M. <span class="verified">✓</span></div><div class="handle">@joaom.cria · 2 h</div></div><button class="dots">•••</button></div>
+        <div class="post-copy">Nunca pares de aprender. O teu talento pode abrir portas! 💚</div>
+        <div class="post-media alt"><div><div class="media-art">🎬</div><div class="media-title">CRIA. PUBLICA. CRESCE.</div><div class="media-sub">O teu conteúdo merece ser visto.</div></div><span class="media-label">▶ Vídeo · 0:32</span></div>
+        <div class="post-actions"><button class="action" onclick="like(this)">♡<span>568</span></button><button class="action" onclick="toast('Comentários em breve!')">♧<span>32</span></button><button class="action" onclick="toast('Ligação copiada!')">↗<span>Partilhar</span></button><button class="action save" onclick="savePost(this)">♧</button></div>
+      </article>
+    </div>
+  </section>
+  <section id="explore" class="page">
+    <div class="widget"><h3>⌕ Explorar o CAP TIK</h3><input id="search" class="field" placeholder="Pesquisar criadores, vídeos, temas..." oninput="searchFeed()"></div>
+    <h3>Tendências</h3><div class="stats"><div class="stat"><span>#1 · Angola</span><strong>#CAPTIK</strong><span>Comunidade a crescer</span></div><div class="stat"><span>#2 · Criadores</span><strong>#UGC</strong><span>Conteúdo criativo</span></div><div class="stat"><span>#3 · Música</span><strong>#Kizomba</strong><span>Som em destaque</span></div><div class="stat"><span>#4 · Lifestyle</span><strong>#MeuDia</strong><span>Partilha a tua rotina</span></div></div>
+  </section>
+  <section id="create" class="page">
+    <div class="hero"><h2>O palco é teu. 🎥</h2><div class="muted">Partilha uma ideia, uma fotografia ou um vídeo com a comunidade.</div></div>
+    <form class="card form" onsubmit="publish(event)">
+      <label>O que queres partilhar?</label><textarea id="postText" class="field" required maxlength="500" placeholder="Escreve uma legenda..."></textarea>
+      <label>Tipo de publicação</label><select id="postType" class="field"><option>Publicação de texto</option><option>Vídeo curto (demonstração)</option><option>Fotografia (demonstração)</option></select>
+      <label>Adicionar ficheiro (pré-visualização local)</label><input id="postFile" class="field" type="file" accept="image/*,video/*">
+      <button class="primary" type="submit">Publicar no meu feed</button>
+      <p class="footnote">Nesta versão, a publicação fica guardada neste dispositivo. O envio para todos os utilizadores será ativado com o servidor CAP TIK.</p>
+    </form>
+  </section>
+  <section id="wallet" class="page">
+    <div class="hero"><span class="pill">Carteira de demonstração</span><h2>O teu dinheiro, o teu progresso.</h2><div class="muted">Acompanha os teus ganhos no CAP TIK.</div><div class="balance" id="balance">0,00 AOA</div><span class="small muted">Saldo demonstrativo, não levantável nesta versão.</span></div>
+    <div class="stats"><div class="stat"><span>Ganhos este mês</span><strong>0,00</strong><span>AOA</span></div><div class="stat"><span>Em processamento</span><strong>0,00</strong><span>AOA</span></div></div>
+    <div class="widget" style="margin-top:15px"><h3>Formas de pagamento planeadas</h3><div class="trend"><span>Multicaixa Express</span><span class="pill">Planeado</span></div><div class="trend"><span>Transferência bancária</span><span class="pill">Planeado</span></div><div class="trend"><span>Carteira digital</span><span class="pill">Planeado</span></div><div class="trend"><span>Pagamentos internacionais</span><span class="pill">Planeado</span></div></div>
+  </section>
+  <section id="creator" class="page">
+    <div class="hero"><span class="pill">CAP TIK CREATOR</span><h2>Transforma criatividade em oportunidades.</h2><div class="muted">O painel para acompanhar a tua jornada como criador.</div></div>
+    <div class="stats"><div class="stat"><span>Visualizações</span><strong id="views">0</strong><span>Total demonstrativo</span></div><div class="stat"><span>Seguidores</span><strong id="followers">0</strong><span>A tua comunidade</span></div><div class="stat"><span>Publicações</span><strong id="postsCount">0</strong><span>Conteúdos criados</span></div><div class="stat"><span>Ganhos estimados</span><strong>0 AOA</strong><span>Monetização por ativar</span></div></div>
+    <div class="widget" style="margin-top:15px"><h3>Fontes de monetização</h3><div class="trend"><span>▶ Recompensas por visualizações elegíveis</span><span class="pill">Planeado</span></div><div class="trend"><span>🎁 Presentes virtuais</span><span class="pill">Planeado</span></div><div class="trend"><span>★ Assinaturas de fãs</span><span class="pill">Planeado</span></div><div class="trend"><span>▣ Publicidade</span><span class="pill">Planeado</span></div><div class="trend"><span>🤝 Parcerias com marcas</span><span class="pill">Planeado</span></div></div>
+    <div class="widget"><h3>Checklist de elegibilidade</h3><div class="bar"><i></i></div><p class="small muted">A monetização será ativada quando existirem regras, verificação de identidade, moderação, pagamentos e critérios de elegibilidade implementados.</p></div>
+  </section>
+  <section id="profile" class="page">
+    <div class="card"><div class="profile-cover"></div><div class="profile-info"><div class="avatar profile-avatar">CT</div><h2 id="profileName">Criador CAP TIK</h2><div class="muted">@novo_criador · Angola 🇦🇴</div><p>Bem-vindo ao meu espaço no CAP TIK. A criar, partilhar e crescer!</p><div class="row"><div><b id="profilePosts">0</b><div class="small muted">Publicações</div></div><div><b>0</b><div class="small muted">Seguidores</div></div><div><b>0</b><div class="small muted">A seguir</div></div></div><button class="primary" style="margin-top:16px" onclick="editProfile()">Editar perfil</button></div></div>
+    <div class="widget"><h3>Sobre o CAP TIK</h3><p class="small muted">Uma plataforma para dar voz aos criadores, aproximar comunidades e criar oportunidades de rendimento.</p></div>
+  </section>
+  <section id="account" class="page">
+<div class="hero"><span class="pill">CONTA CAP TIK</span><h2>A tua comunidade começa aqui.</h2><div class="muted">Cria uma conta ou entra para publicar conteúdos e guardar o teu perfil online.</div></div>
+<form id="authForm" class="card form" onsubmit="handleAuth(event)">
+<label for="authEmail">Email</label><input id="authEmail" class="field" type="email" autocomplete="email" required placeholder="teu@email.com">
+<label for="authPassword">Palavra-passe</label><input id="authPassword" class="field" type="password" autocomplete="current-password" minlength="6" required placeholder="Mínimo de 6 caracteres">
+<div class="row"><button class="primary" type="submit">Entrar</button><button class="field" type="button" onclick="signUp()">Criar conta</button></div>
+<button class="field" type="button" onclick="signOut()">Terminar sessão</button>
+<p class="footnote">Se o Supabase pedir confirmação, abre o email recebido e confirma a conta. Nunca partilhes a tua palavra-passe.</p><p id="authMessage" class="small muted" aria-live="polite"></p>
+</form></section>
+<section id="messages" class="page"><div class="empty"><div style="font-size:42px">✉</div><h3>Mensagens em breve</h3><p>Estamos a preparar conversas privadas e partilha direta.</p></div></section>
+</main>
+<aside class="right">
+  <div class="widget"><h3>👋 Bem-vindo ao CAP TIK</h3><div class="muted small">A tua criatividade pode chegar ao mundo.</div><button class="primary" style="width:100%;margin-top:13px" onclick="go('create')">Criar publicação</button></div>
+  <div class="widget"><h3>▣ Resumo da carteira</h3><div class="small muted">Saldo de demonstração</div><div class="balance">0,00 AOA</div><button class="field" onclick="go('wallet')">Ver carteira →</button></div>
+  <div class="widget"><h3>🔥 Em destaque</h3><div class="trend"><span>#CAPTIK</span><b>Angola</b></div><div class="trend"><span>#Criadores</span><b>Global</b></div><div class="trend"><span>#Música</span><b>Popular</b></div></div>
+  <div class="footnote">Sobre · Comunidade · Segurança · Termos · Privacidade<br><br>© 2026 CAP TIK. Conceito e protótipo.</div>
+</aside>
+</div>
+<nav class="bottom">
+  <button class="active" data-page="home">⌂<small>Início</small></button><button data-page="explore">⌕<small>Explorar</small></button><button data-page="create">⊕<small>Criar</small></button><button data-page="wallet">▣<small>Carteira</small></button><button data-page="profile">◉<small>Perfil</small></button>
+</nav>
+<div id="toast" class="toast"></div>
+<script>
+const titles={home:'O teu feed',explore:'Explorar',create:'Criar publicação',messages:'Mensagens',wallet:'A tua carteira',creator:'Central de monetização',profile:'O teu perfil',account:'A tua conta'};
+let postCount=0,toastTimer;
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('pageTitle').textContent=titles[id]||'CAP TIK';window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',2600)}
+function like(btn){btn.classList.toggle('liked');let s=btn.querySelector('span');let n=parseInt(s.textContent.replace(/\D/g,''))||0;s.textContent=(n+(btn.classList.contains('liked')?1:-1)).toLocaleString('pt-PT')}
+function savePost(btn){btn.style.color=btn.style.color?'':'var(--green)';toast(btn.style.color?'Guardado!':'Removido dos guardados.')}
+function feedTab(btn,name){document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');toast('Feed: '+name)}
+async function publish(e){
+ e.preventDefault();
+ if(!currentUser){toast('Entra na tua conta antes de publicar.');go('account');return}
+ const text=document.getElementById('postText').value.trim(); if(!text)return;
+ const file=document.getElementById('postFile').files[0]; let mediaUrl=null,mediaType=null;
+ try{
+  if(file){
+   const allowed=['image/jpeg','image/png','image/webp','video/mp4','video/webm'];
+   if(!allowed.includes(file.type)){toast('Formato não suportado. Usa JPG, PNG, WEBP, MP4 ou WEBM.');return}
+   if(file.size>100*1024*1024){toast('O ficheiro ultrapassa 100 MB.');return}
+   const ext=(file.name.split('.').pop()||'file').toLowerCase();
+   const path=currentUser.id+'/'+crypto.randomUUID()+'.'+ext;
+   const up=await supabase.storage.from('cap-tik-media').upload(path,file,{upsert:false,contentType:file.type});
+   if(up.error)throw up.error;
+   mediaUrl=supabase.storage.from('cap-tik-media').getPublicUrl(path).data.publicUrl;
+   mediaType=file.type.startsWith('video/')?'video':'image';
+  }
+  const result=await supabase.from('posts').insert({user_id:currentUser.id,content:text,media_url:mediaUrl,media_type:mediaType}).select().single();
+  if(result.error)throw result.error;
+  document.getElementById('postText').value='';document.getElementById('postFile').value='';
+  await loadPosts();go('home');toast('Publicação guardada online no CAP TIK!');
+ }catch(err){console.error(err);toast('Erro ao publicar: '+(err.message||'tenta novamente.'))}
+}
+function searchFeed(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('#feed .card').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?'':'none')}
+function editProfile(){let name=prompt('Como queres que o teu nome apareça?',document.getElementById('profileName').textContent);if(name&&name.trim()){document.getElementById('profileName').textContent=name.trim();toast('Nome atualizado neste dispositivo!')}}
+</script>
 
--- CAP TIK: armazenamento de fotografias e vídeos
-
-insert into storage.buckets (
-  id,
-  name,
-  public,
-  file_size_limit,
-  allowed_mime_types
-)
-values (
-  'cap-tik-media',
-  'cap-tik-media',
-  true,
-  104857600,
-  array[
-    'image/jpeg',
-    'image/png',
-    'image/webp',
-    'video/mp4',
-    'video/webm'
-  ]
-)
-on conflict (id) do update
-set
-  public = true,
-  file_size_limit = 104857600,
-  allowed_mime_types = excluded.allowed_mime_types;
-
--- Leitura pública dos conteúdos
-drop policy if exists "Public can view CAP TIK media"
-on storage.objects;
-
-create policy "Public can view CAP TIK media"
-on storage.objects for select
-using (bucket_id = 'cap-tik-media');
-
--- Cada utilizador só pode enviar ficheiros para a sua pasta
-drop policy if exists "Users upload own CAP TIK media"
-on storage.objects;
-
-create policy "Users upload own CAP TIK media"
-on storage.objects for insert
-to authenticated
-with check (
-  bucket_id = 'cap-tik-media'
-  and (storage.foldername(name))[1] = auth.uid()::text
-);
-
--- Cada utilizador só pode apagar os seus ficheiros
-drop policy if exists "Users delete own CAP TIK media"
-on storage.objects;
-
-create policy "Users delete own CAP TIK media"
-on storage.objects for delete
-to authenticated
-using (
-  bucket_id = 'cap-tik-media'
-  and (storage.foldername(name))[1] = auth.uid()::text
-);
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://eojxjtnefqtmcdtjnuxq.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_xElmIM3taq_8CQJKE3aXdw_i-fPPdnV';
+const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let currentUser=null;
+function authMessage(m){document.getElementById('authMessage').textContent=m}
+function updateAuthUI(){document.getElementById('authStatus').textContent=currentUser?currentUser.email:'Não ligado';document.getElementById('authToggle').textContent=currentUser?'Conta':'Entrar'}
+async function handleAuth(e){e.preventDefault();const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;authMessage('A entrar...');const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error){authMessage(error.message);return}currentUser=data.user;updateAuthUI();await ensureProfile();await loadPosts();authMessage('Sessão iniciada.');toast('Bem-vindo ao CAP TIK!')}
+async function signUp(){const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;if(!email||password.length<6){authMessage('Indica email e palavra-passe com pelo menos 6 caracteres.');return}authMessage('A criar conta...');const {data,error}=await supabase.auth.signUp({email,password});if(error){authMessage(error.message);return}if(data.session){currentUser=data.user;updateAuthUI();await ensureProfile();await loadPosts();authMessage('Conta criada.')}else{authMessage('Conta criada. Confirma o email recebido e depois entra.');}}
+async function signOut(){const {error}=await supabase.auth.signOut();if(error){authMessage(error.message);return}currentUser=null;updateAuthUI();authMessage('Sessão terminada.')}
+async function ensureProfile(){if(!currentUser)return;const username=(currentUser.email||'criador').split('@')[0].replace(/[^a-zA-Z0-9_]/g,'').slice(0,24);const {error}=await supabase.from('profiles').upsert({id:currentUser.id,username,display_name:(currentUser.email||'Criador').split('@')[0]},{onConflict:'id',ignoreDuplicates:true});if(error)console.warn(error.message)}
+function renderRemotePost(post){const card=document.createElement('article');card.className='card';const head=document.createElement('div');head.className='post-head';const who=document.createElement('div');who.innerHTML='<div class="who">Criador CAP TIK</div><div class="handle">'+new Date(post.created_at).toLocaleString('pt-PT')+'</div>';const av=document.createElement('div');av.className='avatar';av.textContent='CT';head.append(av,who);const copy=document.createElement('div');copy.className='post-copy';copy.textContent=post.content||'';card.append(head,copy);if(post.media_url){if(post.media_type==='video'){const v=document.createElement('video');v.src=post.media_url;v.controls=true;v.playsInline=true;v.style.width='100%';card.append(v)}else{const img=document.createElement('img');img.src=post.media_url;img.alt='Publicação CAP TIK';img.style.width='100%';card.append(img)}}return card}
+async function loadPosts(){const feed=document.getElementById('feed');if(!feed)return;const {data,error}=await supabase.from('posts').select('id,user_id,content,media_url,media_type,created_at').order('created_at',{ascending:false}).limit(50);if(error){console.warn(error.message);return}feed.innerHTML='';if(!data.length){feed.innerHTML='<div class="empty">Ainda não há publicações. Sê o primeiro a partilhar! 💚</div>';return}data.forEach(p=>feed.append(renderRemotePost(p)))}
+(async()=>{const {data}=await supabase.auth.getSession();currentUser=data.session?.user||null;updateAuthUI();if(currentUser){await ensureProfile();await loadPosts()}supabase.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateAuthUI();if(currentUser)setTimeout(async()=>{await ensureProfile();await loadPosts()},0)})})();
+</script>
+</body>
+</html>
